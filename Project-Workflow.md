@@ -4,16 +4,41 @@
 This wiki gives some guiding on how to analyse your data with our project work, which consists of **six main steps** and optional steps to analyse your data. You can unroll the Notebook cells one by one by following the instructions in this document.
 
 ### 0 - Location of parquet files
-Before starting, you need to specify the direct access to the parquet files folder. Hence, go to **functions.py** and enter the path to the folder containing the parquet files in the variable '**path_parquet**'_
+Before starting, you need to specify the direct access to the parquet files folder. Hence, go to `functions.py` and enter the path to the folder containing the parquet files in the variable `path_parquet`.
 
 ![](https://github.com/saadchtouki/VAME_CS_RG/blob/c6adbda354cba2ced095c2fe4bd297ac925cb866/Images/Parquet_path.png)
 
 ### 1 - Choice of trips within a file
 We recommend that you select the routes that maximise the variance of the data. This allows you to study paths with values sweeping a maximum amplitude, in order to encounter the maximum possible patterns. To do so:<br>
-a) Set up the list **_columns_**, allowing you to  choose the columns you want to use, and the variable **_num_parquet_** _(str)_, representing the number of the parquet file you chose.<br>
-b) In 2 cells below, define the pandas _stats_ table, using **_functions.show_parquet_stats()_**, and show it, to display the most interesting trips in terms of deviation.<br>
+a) Set up the list `columns`, allowing you to  choose the columns you want to use, and the variable `num_parquet` _(str)_, representing the number of the parquet file you chose.<br>
+b) In the 2 cells below, define the pandas `stats` table, using `functions.show_parquet_stats()`, and show it, to display the most interesting trips in terms of deviation (Maximizing Deviation score).<br>
 ![](https://github.com/saadchtouki/VAME_CS_RG/blob/1b749279ca8096f924a3f73e38c4f1accc1fb1a8/Images/Trip_choice_example.png)
-c) In the last cell of this part, set up the variable **_trips_** in order to specify the chosen trips.<br>
+c) In the last cell of this part, set up the variable `trips` in order to specify the chosen trips.<br>
+
+### 2 - Project creation
+In this section, we will initialize a new project: <br>
+a) Execute `functions.Vame_parquet()` in order to create a new folder for the project (It also creates all the dependent files needed for training and visualisation).
+
+You can specify a **name** for your project. Once you executed the cell, a folder with the following nomenclature rule is created:<br>
+VAME-`num_parquet`-`name`-today's date<br>
+**Example**: If you choose  `num_parquet`='0090_0094',  `name`="7Clusters-5s"  and if today's date is March 29, 2023, the folder will be named : 
+
+VAME-0090_0094-7Clusters-5s-Mar29-2023
+
+![](https://github.com/saadchtouki/VAME_CS_RG/blob/e6a1c3f689cb95009dda750c69450c848c0c591f/Images/Example_folder_creation.png)
+
+**Warning** : You only need tu run this cell the first time you create the project. Once it is created, you will be able to access it using a path on your computer (explained below)
+
+b) Once the project is created, you can copy the link displayed in the output, and paste it into the cell below to set the variable `config`. The variable `config` contains the path to the file `config.yaml` that is in the folder of your project, which is the file that centralises the project's settings. (It is with this path that you can retrieve your project at each new use)
+
+![](https://github.com/saadchtouki/VAME_CS_RG/blob/204134852cb39d8124675441d33b133ac139bb90/Images/Illustration_Initialization.jpg)
+
+
+You can now train the model. But before, make sure the **choose the model parameters** (`n_cluster`, `time_window` ...). You can do that by modifying the file `config.yaml` in the folder of your project. 
+
+### 3 - Model training
+After finishing the initialization of your project and the arrangement of the data we can finally start to train the VAME variational autoencoder which is parameterized by a recurrent neural network as encoder, decoder and prediction decoder. <br>
+**Execute** the cell `vame.train_model(config)`.
 
 1- **Trip's choice** : Set up your project, get your data into the right format and create a training dataset for the VAME deep learning model<br>
 2- Train a variational autoencoder which is parameterized with recurrent neural network to embed behavioural dynamics<br>
