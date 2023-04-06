@@ -40,6 +40,23 @@ You can now train the model. But before, make sure the **choose the model parame
 After finishing the initialization of your project and the arrangement of the data we can finally start to train the VAME variational autoencoder which is parameterized by a recurrent neural network as encoder, decoder and prediction decoder. <br>
 **Execute** the cell `vame.train_model(config)`.
 
+### 4 - Model Evaluation
+**Execute** the cell `vame.evaluate_model(config)`.<br>
+After the training has finished you can evaluate your model performance by inspecting the loss curves, but more importantly but inspecting its reconstruction capabilities (five top plots in second Figure). Prediction capabilities are also plot (five bottom plots in second figure) but these can be somewhat neglected as it the prediction decoder serves as a regularization for the dynamics.
+
+### 5 - Segmentation into clusters
+After successfully training the VAME model we can finally start to segment the behavioural time series into motifs via:
+
+`vame.pose_segmentation(config)`<br>
+
+Afterwards, you can establish the hierarchical communities within the dataset with : 
+
+`vame.community(config, show_umap=False, cut_tree=2)`
+
+This also statically displays the hierarchical tree representing the communities. (A dynamic visualisation method is explained below)
+
+![](https://github.com/saadchtouki/VAME_CS_RG/blob/d65717a998e800b4438d55da312e3d2986118189/Images/tree_illustration.png)
+
 1- **Trip's choice** : Set up your project, get your data into the right format and create a training dataset for the VAME deep learning model<br>
 2- Train a variational autoencoder which is parameterized with recurrent neural network to embed behavioural dynamics<br>
 3-Evaluate the trained model based on its reconstruction capabilities<br>
