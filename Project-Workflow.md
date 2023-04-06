@@ -3,7 +3,11 @@
 
 This wiki gives some guiding on how to analyse your data with our project work, which consists of **six main steps** and optional steps to analyse your data.
 
-_0- Before starting, go to **functions.py** and enter the path to the folder containing the parquet files in the variable '**path_parquet**'_<br>
+### 0 - Setting up the parquet files path
+Before starting, you need to specify the direct access to the parquet files. Hence, go to **functions.py** and enter the path to the folder containing the parquet files in the variable '**path_parquet**'_
+
+![](https://github.com/saadchtouki/VAME_CS_RG/blob/c6adbda354cba2ced095c2fe4bd297ac925cb866/Images/Parquet_path.png)
+
 1- **Trip's choice** : Set up your project, get your data into the right format and create a training dataset for the VAME deep learning model<br>
 2- Train a variational autoencoder which is parameterized with recurrent neural network to embed behavioural dynamics<br>
 3-Evaluate the trained model based on its reconstruction capabilities<br>
