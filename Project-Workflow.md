@@ -75,6 +75,27 @@ This also statically displays the hierarchical tree representing the communities
 
 ![](https://github.com/saadchtouki/VAME_CS_RG/blob/d65717a998e800b4438d55da312e3d2986118189/Images/tree_illustration.png)
 
+### 6 - Clusters Visualization & Analysis
+
+#### Displaying the transition matrix
+The first cell of the visualization and analysis part displays the transition matrix, useful to get an idea of the proximities between clusters.
+
+![](https://github.com/saadchtouki/VAME_CS_RG/blob/8518f43c9fc745541d7f92097eaba7c0546421a6/Images/Tr_matrix.jpg)
+
+#### T-sne Visualization
+By applying `vame.visualization(config, label='motif')`, you will display the TSNE, giving another idea about the proximity between clusters.
+
+![](https://github.com/saadchtouki/VAME_CS_RG/blob/a38a1ffc527b22ec5eacf71c15a4389743b623da/Images/TSNE.jpg)
+
+#### Frequency and stability
+Once you have run the cell to retrieve the labeling data, you get the vector `data_label`, concentrating the cluster information of the frames in your dataset. <br>
+Thus, by executing `functions.frequency_stability(data_label,config)` just below, you can display the **frequency** and **stability** informations of the clusters.
+
+![](https://github.com/saadchtouki/VAME_CS_RG/blob/d6931afc33bc8867eecb970466a654e93adb7dfe/Images/Freq_stab.jpg)
+
+**Frequency** : Simply the frequency of presence of a cluster. If the frequency of `cluster X` is 8%, it means that `cluster X` is present 8% of the time.<br>
+**Stability** : Stability rate of a cluster. If the stability of a `cluster X` is **6**, it means that when the `cluster X` appears, it appears on average for **6 time steps** (so 6 tenths of second)
+
 1- **Trip's choice** : Set up your project, get your data into the right format and create a training dataset for the VAME deep learning model<br>
 2- Train a variational autoencoder which is parameterized with recurrent neural network to embed behavioural dynamics<br>
 3-Evaluate the trained model based on its reconstruction capabilities<br>
