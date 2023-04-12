@@ -3,8 +3,20 @@
 
 This wiki gives some guiding on how to analyse your data with our project work, which consists of **six main steps** and optional steps to analyse your data. You can unroll the Notebook cells one by one by following the instructions in this document.
 
+###  Before starting
+As a beginning, you may be concerned with installations of some Python modules :<br>
+`pyarrow`<br>
+`fastparquet`<br>
+`colorama`<br>
+`fastparquet`<br>
+`umap`<br>
+`hmmlearn`<br>
+`ruamel_yaml`<br>
+`umap-learn`<br>
+
+
 ### 0 - Location of parquet files
-Before starting, you need to specify the direct access to the parquet files folder. Hence, go to `functions.py` and enter the path to the folder containing the parquet files in the variable `path_parquet`.
+You need to specify the direct access to the parquet files folder. Hence, go to `functions.py` and enter the path to the folder containing the parquet files in the variable `path_parquet`.
 
 ![](https://github.com/saadchtouki/VAME_CS_RG/blob/c6adbda354cba2ced095c2fe4bd297ac925cb866/Images/Parquet_path.png)
 
