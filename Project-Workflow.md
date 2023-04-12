@@ -13,7 +13,13 @@ As a beginning, you may be concerned with installations of some Python modules :
 `hmmlearn`<br>
 `ruamel_yaml`<br>
 `umap-learn`<br>
+`numba`
 
+As a reminder, to install a module `module_name` : <br>
+`pip install module_name`
+
+To update a module `module_name` : <br>
+`pip install module_name --upgrade pip` 
 
 ### 0 - Location of parquet files
 You need to specify the direct access to the parquet files folder. Hence, go to `functions.py` and enter the path to the folder containing the parquet files in the variable `path_parquet`.
