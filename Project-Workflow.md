@@ -96,6 +96,26 @@ Thus, by executing `functions.frequency_stability(data_label,config)` just below
 **Frequency** : Simply the frequency of presence of a cluster. If the frequency of `cluster X` is 8%, it means that `cluster X` is present 8% of the time.<br>
 **Stability** : Stability rate of a cluster. If the stability of a `cluster X` is **6**, it means that when the `cluster X` appears, it appears on average for **6 time steps** (so 6 tenths of second)
 
+#### Plot signals
+By executing `functions.plot_par_cluster(cluster_echantillon, df, columns, config, mean=True, show=True, save=False)`, you can display the different plots per clusters, for each cluster. 
+
+Deep dive into parameters:<br>
+**Mean** : Boolean indicating if the displayed signals are averaged (in a single curve), or not.<br>
+**Show** : Boolean indicating if you want to show the plots. Obviously you'd better leave it at "True".<br>
+**Save** : Boolean indicating if you want to save the plots.
+
+By executing `#functions.plot_par_signal(cluster_echantillon, df, columns, config, mean=True, show_title=False)`, you can display the different plots per clusters, for each cluster. 
+
+Deep dive into parameters:<br>
+**Mean** : Boolean indicating if the displayed signals are averaged (in a single curve), or not.<br>
+**Show_title** : Boolean indicating if you want to display the titles of the clusters associated with the signals, in addition to the legend already present on the right.<br>
+
+#### Dynamic tree
+
+Once your model is trained and evaluated. You can now study your results by displaying the dynamic tree.
+
+The tree represents the cluster tree. You can hover over a node of the tree to display in the lower left corner the signals specific to the cluster. The previous cluster, once another node is hovered over, remains displayed for immediate visual comparison.
+
 1- **Trip's choice** : Set up your project, get your data into the right format and create a training dataset for the VAME deep learning model<br>
 2- Train a variational autoencoder which is parameterized with recurrent neural network to embed behavioural dynamics<br>
 3-Evaluate the trained model based on its reconstruction capabilities<br>
