@@ -112,18 +112,23 @@ Deep dive into parameters:<br>
 
 #### Dynamic tree
 
-Once your model is trained and evaluated. You can now study your results by displaying the dynamic tree.
+Once your model is trained and evaluated. You can now study your results by displaying the dynamic tree. In order to do that, execute `functions.save_hierarchy_edges(config, df, columns_, mean=bool, len_echantillon=n) and copy the printed link`.<br>
+
+Deep dive into parameters:<br>
+**Mean** : Boolean indicating if the displayed signals are averaged (in a single curve), or not.<br>
+**Len_echantillon** : Integer indicating the number of signals to be averaged (the higher it is, the more representative the averaged curves displayed are, but this of course duplicates the calculations).
+
+Once this is done, open a terminal window and go to the VAME_CS_RG folder.<br>
+First, check that the VAME environment is enabled. <br>
+`conda info` to find out which environment is activated.<br>
+`conda activate VAME` to activate the environment `VAME`. 
+
+Then, run `python dynamic_tree.py`.<br> 
+Once this is done, you will be asked to enter the link to the `config` file, paste the copied link.<br> 
+You will **be asked a second time to enter the link** to the file, paste the link again.
+
+You can then access `http://127.0.0.1:8050/` to view the dynamic tree.
+
+![](https://github.com/saadchtouki/VAME_CS_RG/blob/2df1b9b065c4a38d9d240a319eebfad6f2f74255/Images/Dynamic_tree.jpg)
 
 The tree represents the cluster tree. You can hover over a node of the tree to display in the lower left corner the signals specific to the cluster. The previous cluster, once another node is hovered over, remains displayed for immediate visual comparison.
-
-1- **Trip's choice** : Set up your project, get your data into the right format and create a training dataset for the VAME deep learning model<br>
-2- Train a variational autoencoder which is parameterized with recurrent neural network to embed behavioural dynamics<br>
-3-Evaluate the trained model based on its reconstruction capabilities<br>
-4-Segment behavioural motifs/poses/states from the input time series<br>
-Optional: Create motif videos to get insights about the fine grained poses<br>
-Optional: Investigate the hierarchical order of your behavioural states by detecting communities in the resulting markov chain<br>
-Optional: Create community videos to get more insights about behaviour on a hierarchical scale<br>
-Optional: Visualization and projection of latent vectors onto a 2D plane via UMAP<br>
-Optional: Use the generative model (reconstruction decoder) to sample from the learned data distribution, reconstruct random real samples or visualize the cluster centre for validation<br>
-Optional: Create a video of an egocentrically aligned animal + path through the community space (similar to our gif on github)<br>
-Some remarks about considerations of obtaining behavioural data can be found at the end of this wiki<br>
